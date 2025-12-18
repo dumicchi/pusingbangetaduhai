@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Mumucang (Mumuy Cayang)💗🫶🏻 | Mumucang</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💗</text></svg>">
+    
+    <style>
+        /* Reset & Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #ffeff6, #fff0f5, #fffaf0);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            margin: 0;
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        /* Background Effects */
+        .floating-hearts {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        .floating-heart {
+            position: absolute;
+            font-size: 24px;
+            opacity: 0;
+            animation: floatUp 15s linear infinite;
+        }
+        
+        .floating-heart:nth-child(1) { left: 10%; animation-delay: 0s; font-size: 28px; }
+        .floating-heart:nth-child(2) { left: 20%; animation-delay: 2s; font-size: 22px; }
+        .floating-heart:nth-child(3) { left: 30%; animation-delay: 4s; color: #ffb6c1; }
+        .floating-heart:nth-child(4) { left: 40%; animation-delay: 6s; font-size: 26px; }
+        .floating-heart:nth-child(5) { left: 50%; animation-delay: 8s; }
+        .floating-heart:nth-child(6) { left: 60%; animation-delay: 10s; color: #ff90a0; font-size: 30px; }
+        .floating-heart:nth-child(7) { left: 70%; animation-delay: 12s; }
+        .floating-heart:nth-child(8) { left: 80%; animation-delay: 14s; font-size: 20px; }
+        .floating-heart:nth-child(9) { left: 90%; animation-delay: 16s; color: #ffb6c1; }
+        .floating-heart:nth-child(10) { left: 15%; animation-delay: 18s; font-size: 25px; }
+        
+        .sparkle {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            background: #fff;
+            border-radius: 50%;
+            box-shadow: 0 0 10px #fff, 0 0 20px #fff, 0 0 30px #fff;
+            opacity: 0;
+            animation: sparkle 2s infinite;
+        }
+        
+        /* Card Container */
+        .card {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(10px);
+            padding: 40px 50px;
+            border-radius: 28px;
+            box-shadow: 0 15px 40px rgba(255, 182, 193, 0.15), 0 0 0 1px rgba(255, 255, 255, 0.1), 0 0 60px rgba(255, 144, 160, 0.1);
+            text-align: center;
+            max-width: 700px;
+            width: 100%;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            z-index: 1;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .card:hover {
+            transform: translateY(-8px) scale(1.01);
+            box-shadow: 0 20px 50px rgba(255, 182, 193, 0.25), 0 0 0 1px rgba(255, 255, 255, 0.2), 0 0 80px rgba(255, 144, 160, 0.2);
+        }
+        
+        /* Title */
+        .title {
+            font-size: 2rem;
+            color: #ff6b9d;
+            margin-bottom: 10px;
+            font-weight: 700;
+            text-shadow: 0 2px 4px rgba(255, 107, 157, 0.2);
+        }
+        
+        .subtitle {
+            font-size: 1rem;
+            color: #ff90a0;
+            margin-bottom: 30px;
+            font-weight: 400;
+        }
+        
+        /* Quote Styling */
+        .quote-container {
+            margin-bottom: 40px;
+            min-height: 220px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        
+        .quote {
+            font-size: 1.25rem;
+            color: #333;
+            line-height: 1.8;
+            font-weight: 400;
+            opacity: 0;
+            animation: fadeIn 0.5s ease forwards;
+            position: relative;
+            padding: 25px;
+            border-radius: 15px;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.7), rgba(255, 240, 245, 0.7));
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+            text-align: left;
+            white-space: pre-line;
+        }
+        
+        /* Quote decoration */
+        .quote::before {
+            content: '"';
+            font-size: 4rem;
+            color: #ffb6c1;
+            position: absolute;
+            top: -20px;
+            left: -10px;
+            opacity: 0.3;
+            font-family: serif;
+        }
+        
+        .quote::after {
+            content: '"';
+            font-size: 4rem;
+            color: #ffb6c1;
+            position: absolute;
+            bottom: -40px;
+            right: -10px;
+            opacity: 0.3;
+            font-family: serif;
+        }
+        
+        /* Counter Styling */
+        .quote-counter {
+            margin-top: 20px;
+            font-size: 1rem;
+            color: #ff6b9d;
+            font-weight: 600;
+            opacity: 0;
+            animation: fadeIn 0.8s ease forwards 0.3s;
+            background: rgba(255, 182, 193, 0.1);
+            padding: 8px 20px;
+            border-radius: 50px;
+            display: inline-block;
+        }
+        
+        /* Typing Cursor Effect */
+        .typing-cursor {
+            display: inline-block;
+            width: 4px;
+            height: 1.6em;
+            background: linear-gradient(to bottom, #ff6b9d, #ff90a0);
+            margin-left: 5px;
+            border-radius: 2px;
+            animation: blink 0.8s infinite, cursorColor 2s infinite alternate;
+            vertical-align: middle;
+            box-shadow: 0 0 10px #ff6b9d;
+        }
+        
+        /* Button Container */
+        .btn-container {
+            margin-top: 35px;
+            position: relative;
+        }
+        
+        /* Button Styling */
+        .btn {
+            background: linear-gradient(135deg, #ff6b9d 0%, #ff90a0 25%, #ffb6c1 50%, #ff90a0 75%, #ff6b9d 100%);
+            background-size: 200% 200%;
+            border: none;
+            padding: 20px 45px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 1.4rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            color: white;
+            box-shadow: 0 10px 30px rgba(255, 107, 157, 0.4), 0 0 0 3px rgba(255, 255, 255, 0.8), 0 0 20px rgba(255, 182, 193, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+            position: relative;
+            overflow: hidden;
+            text-transform: uppercase;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+            animation: gradientMove 3s ease infinite, pulse 2s ease-in-out infinite;
+        }
+        
+        .btn:hover:not(:disabled) {
+            transform: translateY(-6px) scale(1.05);
+            box-shadow: 0 15px 40px rgba(255, 107, 157, 0.6), 0 0 0 3px rgba(255, 255, 255, 0.9), 0 0 40px rgba(255, 182, 193, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+            background-position: 100% 100%;
+            letter-spacing: 2px;
+        }
+        
+        .btn:active:not(:disabled) {
+            transform: translateY(-2px) scale(0.98);
+            transition: all 0.1s ease;
+        }
+        
+        .btn:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            animation: none;
+            transform: none;
+        }
+        
+        /* Button glow effect */
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            right: -10px;
+            bottom: -10px;
+            background: linear-gradient(45deg, #ff6b9d, #ff90a0, #ffb6c1, #ff90a0, #ff6b9d);
+            background-size: 400% 400%;
+            z-index: -1;
+            border-radius: 30px;
+            opacity: 0;
+            animation: gradientMove 3s ease infinite;
+            filter: blur(15px);
+            transition: opacity 0.3s ease;
+        }
+        
+        .btn:hover:not(:disabled)::before {
+            opacity: 0.7;
+        }
+        
+        /* Button ripple effect */
+        .btn::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s ease, height 0.6s ease;
+        }
+        
+        .btn:active:not(:disabled)::after {
+            width: 300px;
+            height: 300px;
+        }
+        
+        /* Button text with emoji */
+        .btn-text {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+        
+        .btn-emoji {
+            font-size: 1.6em;
+            animation: bounce 1s ease infinite, spin 3s linear infinite;
+            display: inline-block;
+        }
+        
+        /* Finish Message */
+        .finish-message {
+            margin-top: 35px;
+            font-size: 1.3rem;
+            color: #ff6b9d;
+            font-weight: 600;
+            font-style: italic;
+            opacity: 0;
+            animation: fadeIn 1s ease forwards 0.5s;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(255, 182, 193, 0.2);
+            border: 2px dashed #ffb6c1;
+            line-height: 1.6;
+        }
+        
+        /* Footer */
+        .footer {
+            margin-top: 25px;
+            font-size: 0.9rem;
+            color: #ff90a0;
+            font-style: italic;
+        }
+        
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+        
+        @keyframes cursorColor {
+            0% { background: #ff6b9d; }
+            50% { background: #ff90a0; }
+            100% { background: #ffb6c1; }
+        }
+        
+        @keyframes gradientMove {
+            0% { background-position: 0% 0%; }
+            50% { background-position: 100% 100%; }
+            100% { background-position: 0% 0%; }
+        }
+        
+        @keyframes pulse {
+            0%, 100% { 
+                box-shadow: 0 10px 30px rgba(255, 107, 157, 0.4), 0 0 0 3px rgba(255, 255, 255, 0.8), 0 0 20px rgba(255, 182, 193, 0.6); 
+            }
+            50% { 
+                box-shadow: 0 10px 40px rgba(255, 107, 157, 0.6), 0 0 0 3px rgba(255, 255, 255, 0.9), 0 0 30px rgba(255, 182, 193, 0.8); 
+            }
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-5px) scale(1.2); }
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            25% { transform: rotate(5deg); }
+            75% { transform: rotate(-5deg); }
+            100% { transform: rotate(0deg); }
+        }
+        
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.7; }
+            90% { opacity: 0.7; }
+            100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+        }
+        
+        @keyframes sparkle {
+            0%, 100% { opacity: 0; transform: scale(0); }
+            50% { opacity: 1; transform: scale(1); }
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .card {
+                padding: 30px 25px;
+                margin: 15px;
+            }
+            
+            .title {
+                font-size: 1.6rem;
+            }
+            
+            .quote {
+                font-size: 1.1rem;
+                padding: 20px;
+            }
+            
+            .btn {
+                padding: 18px 35px;
+                font-size: 1.2rem;
+            }
+            
+            .quote::before,
+            .quote::after {
+                font-size: 3rem;
+            }
+            
+            .quote-container {
+                min-height: 250px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .title {
+                font-size: 1.4rem;
+            }
+            
+            .quote {
+                font-size: 1rem;
+                padding: 15px;
+            }
+            
+            .btn {
+                padding: 16px 25px;
+                font-size: 1.1rem;
+            }
+            
+            .card {
+                padding: 25px 20px;
+            }
+            
+            .btn-text {
+                flex-direction: column;
+                gap: 8px;
+            }
+            
+            .quote-container {
+                min-height: 280px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background Effects -->
+    <div class="floating-hearts">
+        <div class="floating-heart">💖</div>
+        <div class="floating-heart">💕</div>
+        <div class="floating-heart">💗</div>
+        <div class="floating-heart">💓</div>
+        <div class="floating-heart">💞</div>
+        <div class="floating-heart">💘</div>
+        <div class="floating-heart">💝</div>
+        <div class="floating-heart">💟</div>
+        <div class="floating-heart">💖</div>
+        <div class="floating-heart">💕</div>
+    </div>
+    
+    <!-- Main Card -->
+    <div class="card">
+        <div class="title">For Mumucang (Mumuy Cayang) 💗🫶🏻</div>
+        <div class="subtitle">Clik tombol pink untuk membaca pesan satu per satu, Muy!</div>
+        
+        <div class="quote-container">
+            <div class="quote" id="quote">
+                <!-- Quote akan muncul di sini -->
+            </div>
+        </div>
+        
+        <div class="quote-counter" id="quoteCounter">
+            <!-- Counter akan muncul di sini -->
+        </div>
+        
+        <div class="btn-container">
+            <button class="btn" id="nextBtn">
+                <span class="btn-text">
+                    <span>Click ini, Muyy!!!</span>
+                    <span class="btn-emoji">💌✨🎀💖</span>
+                </span>
+            </button>
+        </div>
+        
+        <div class="finish-message" id="finishMessage" style="display: none;">
+            <!-- Pesan selesai akan muncul di sini -->
+        </div>
+        
+        <div class="footer">
+            Made with Kakak 😎🔛🔝 | Pesan akan muncul satu per satu, Muy!
+        </div>
+    </div>
+    
+    <script>
+        // Quotes sesuai permintaan (teks tidak diubah sama sekali)
+        const quotes = [
+            "Happy birthday, Mumuuyyyy!!! 💗💗🫂\n\nToday, it feels like all the words in the world are not enough to say thank you to Mumuy‼️ Mumuy is… really special. So very special 💖💫l!!",
+            
+            "I am so aware, not everyone is given a sister like you. Mumuy is more than just a sister, Mumuyy is a protector and someone who always remembers even the small things about me 🫠🫂. Every year, Mumuy is always the first to remember my special day, celebrating it in a way that makes me feel like I matter the most 🥇🌎.",
+            
+            "I'm sorry 🙇🏻‍♀️, for all the times I haven't been able to repay your kindness perfectly. But I promise, all my gratitude and love for you is actually piling up so much here, in my heart 💗‼️ Mumuy has given me one priceless thing: your existence.",
+            
+            "Thank you for every little bit of attention 💗. Mumuy is a rare combination: soft spoken but strong, so sweet but also has depth, cute but wise. You are a beautiful soul.",
+            
+            "On Mumuy's birthday this year, I can only pray for the best for Mumuy 🫂. May all the goodness you've sown, come back to you multiplied. May you get genuine happiness, peace, and all your dreams slowly come true. You deserve all the good things in this world 🌎🌍🆗‼️.",
+            
+            "I love you so much, Muy 💗! Happy birthday! May this year be the most beautiful year for Mumuy, the person who always makes my world brighter 🌎🥇.",
+            
+            "Happy birthday to the best sister in the whole wide universe! 🎂🎉\n\nFrom your younger sister who is always so sad remembering she hasn't been able to give more, but so incredibly grateful to have Mumuy 🫠💝."
+        ];
+        
+        // Variabel untuk state aplikasi
+        let currentQuoteIndex = 0;
+        let isTyping = false;
+        let typingTimeout = null;
+        
+        // Elemen DOM
+        const quoteElement = document.getElementById('quote');
+        const quoteCounterElement = document.getElementById('quoteCounter');
+        const nextBtn = document.getElementById('nextBtn');
+        const finishMessageElement = document.getElementById('finishMessage');
+        
+        // Pesan selesai yang random
+        const finishMessages = [
+            "🎉 SEMUA PESAN TELAH DIBACA! 🎉\n\nMumuy spesial banget! 💫 Terima kasih sudah menjadi saudara terbaik!",
+            "💖 YAY! SELESAI! 💖\n\nHope this made your day brighter! ✨ Happy Birthday, Muy!",
+            "🌟 WOHOO! COMPLETED! 🌟\n\nHappy Birthday, Mumucang! 🥰 You're the best sister ever!",
+            "🎀 FINISHED WITH LOVE! 🎀\n\nThank you for being you! 💕 Hope you enjoyed the messages!"
+        ];
+        
+        // Fungsi untuk membuat efek sparkle
+        function createSparkle() {
+            const sparkle = document.createElement('div');
+            sparkle.className = 'sparkle';
+            sparkle.style.left = Math.random() * 100 + '%';
+            sparkle.style.top = Math.random() * 100 + '%';
+            sparkle.style.animationDelay = Math.random() * 2 + 's';
+            document.querySelector('.card').appendChild(sparkle);
+            
+            setTimeout(() => {
+                sparkle.remove();
+            }, 2000);
+        }
+        
+        // Fungsi untuk mengetik teks dengan efek typing
+        function typeWriter(text, element, speed = 40) {
+            return new Promise((resolve) => {
+                let i = 0;
+                element.innerHTML = '';
+                
+                function type() {
+                    if (i < text.length) {
+                        element.innerHTML = text.substring(0, i + 1) + '<span class="typing-cursor"></span>';
+                        i++;
+                        
+                        // Buat efek sparkle setiap 10 karakter
+                        if (i % 10 === 0) {
+                            createSparkle();
+                        }
+                        
+                        typingTimeout = setTimeout(type, speed);
+                    } else {
+                        element.innerHTML = text;
+                        isTyping = false;
+                        
+                        // Efek konfeti kecil selesai
+                        for (let j = 0; j < 5; j++) {
+                            setTimeout(createSparkle, j * 100);
+                        }
+                        
+                        resolve();
+                    }
+                }
+                
+                isTyping = true;
+                type();
+            });
+        }
+        
+        // Fungsi untuk menampilkan quote berikutnya dengan efek
+        function nextQuote() {
+            if (isTyping) {
+                // Skip typing jika masih proses
+                clearTimeout(typingTimeout);
+                quoteElement.innerHTML = quotes[currentQuoteIndex - 1];
+                isTyping = false;
+                
+                // Efek bounce tombol
+                nextBtn.style.animation = 'none';
+                setTimeout(() => {
+                    nextBtn.style.animation = 'gradientMove 3s ease infinite, pulse 2s ease-in-out infinite';
+                }, 10);
+                return;
+            }
+            
+            if (currentQuoteIndex < quotes.length) {
+                // Update counter
+                quoteCounterElement.textContent = `✨ Pesan ${currentQuoteIndex + 1} dari ${quotes.length} ✨`;
+                quoteCounterElement.style.opacity = '0';
+                quoteCounterElement.style.display = 'block';
+                
+                // Reset dan mulai typing efek
+                quoteElement.style.opacity = '0';
+                
+                // Efek tombol klik
+                nextBtn.style.transform = 'scale(0.95) translateY(-6px)';
+                nextBtn.style.boxShadow = '0 5px 20px rgba(255, 107, 157, 0.3)';
+                
+                setTimeout(() => {
+                    quoteElement.style.opacity = '1';
+                    quoteCounterElement.style.opacity = '1';
+                    
+                    // Reset tombol
+                    nextBtn.style.transform = '';
+                    nextBtn.style.boxShadow = '';
+                    
+                    // Mulai efek typing
+                    typeWriter(quotes[currentQuoteIndex], quoteElement, 35).then(() => {
+                        currentQuoteIndex++;
+                        
+                        // Update tombol jika sudah selesai
+                        if (currentQuoteIndex >= quotes.length) {
+                            nextBtn.innerHTML = `
+                                <span class="btn-text">
+                                    <span>SELESAI! MAKASIH YAA! 🎉</span>
+                                    <span class="btn-emoji">💖✨🎊🥳</span>
+                                </span>
+                            `;
+                            nextBtn.disabled = true;
+                            nextBtn.style.animation = 'gradientMove 3s ease infinite';
+                            
+                            // Tampilkan pesan selesai random
+                            setTimeout(() => {
+                                const randomMessage = finishMessages[Math.floor(Math.random() * finishMessages.length)];
+                                finishMessageElement.innerHTML = randomMessage;
+                                finishMessageElement.style.display = 'block';
+                                
+                                // Efek konfeti besar
+                                for (let i = 0; i < 15; i++) {
+                                    setTimeout(() => {
+                                        createSparkle();
+                                        createSparkle();
+                                    }, i * 50);
+                                }
+                            }, 800);
+                        } else {
+                            // Update teks tombol dengan efek
+                            const emojis = ['💌✨', '🎀💖', '💕🌟', '💗🎉', '💞✨'];
+                            const randomEmoji = emojis[Math.floor(Math.random() * emojis.length)];
+                            nextBtn.innerHTML = `
+                                <span class="btn-text">
+                                    <span>CLICKK INII, MUY!!!!</span>
+                                    <span class="btn-emoji">${randomEmoji}</span>
+                                </span>
+                            `;
+                            
+                            // Efek shake tombol
+                            nextBtn.style.animation = 'none';
+                            setTimeout(() => {
+                                nextBtn.style.animation = 'gradientMove 3s ease infinite, pulse 1.5s ease-in-out infinite';
+                            }, 10);
+                        }
+                    });
+                }, 200);
+            }
+        }
+        
+        // Event listener untuk tombol
+        nextBtn.addEventListener('click', nextQuote);
+        
+        // Load halaman dengan efek
+        window.addEventListener('DOMContentLoaded', () => {
+            // Tampilkan pesan selamat datang
+            setTimeout(() => {
+                quoteCounterElement.textContent = `✨ Siap membaca ${quotes.length} pesan spesial ✨`;
+                quoteCounterElement.style.opacity = '1';
+                quoteCounterElement.style.display = 'block';
+                
+                quoteElement.innerHTML = "Siap membaca pesan untuk Mumuy? 🤔\n\nKlik tombol pink di bawah untuk mulai! 🤓";
+                quoteElement.style.opacity = '1';
+            }, 500);
+            
+            // Efek sparkle awal
+            for (let i = 0; i < 8; i++) {
+                setTimeout(createSparkle, i * 200);
+            }
+        });
+    </script>
+</body>
+</html>
